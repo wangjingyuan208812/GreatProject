@@ -1,0 +1,33 @@
+#include<iostream>
+using namespace std;
+#include<vector>
+#include<algorithm>
+int main()
+{
+int n;
+cin>>n;
+vector<int> num;
+for(int i=0;i<n;++i)
+{
+   int k;
+   cin>>k;
+   num.push_back(k);
+}
+int current_len=1;
+int arr=1;
+for(int k=1;k<n;++k)
+{
+    if(num[k]>=num[k-1])
+    {
+        current_len++;
+    }
+    else{
+        current_len=1;
+    }
+    arr=max(arr,current_len);
+}
+cout<<arr<<endl;
+
+return 0;
+}
+//不过有点小问题，这个程序无法规避空数组的问题（改正：初始设为0，单独讨论第一次的情况。
